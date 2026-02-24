@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 3: Let's Talk – Wants, Feelings & Suggestions</title>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700;800&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --coral:#FF6B6B;--coral-d:#E55353;--coral-l:#FFE8E8;--coral-p:#FFF5F5;
+  --indigo:#4F46E5;--indigo-d:#3730A3;--indigo-l:#E0E7FF;--indigo-p:#F5F3FF;
+  --amber:#F59E0B;--amber-l:#FEF3C7;
+  --green:#10B981;--green-l:#D1FAE5;
+  --rose:#F43F5E;--rose-l:#FFE4E6;
+  --slate:#1E293B;--mid:#475569;--soft:#94A3B8;
+  --bg:#FAFAFA;--card:#FFFFFF;--border:#E8EAF0;
+  --r:16px;--shadow:0 2px 16px rgba(79,70,229,.09);--shadow-l:0 8px 32px rgba(79,70,229,.16);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Quicksand',sans-serif;background:var(--bg);color:var(--slate);min-height:100vh;}
+
+header{background:linear-gradient(135deg,#FF6B6B 0%,#FF8E53 40%,#FF6B9D 100%);color:#fff;padding:28px 20px 22px;text-align:center;position:relative;overflow:hidden;}
+header::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 20% 50%,rgba(255,255,255,.12) 0%,transparent 60%),radial-gradient(ellipse at 80% 20%,rgba(79,70,229,.2) 0%,transparent 50%);pointer-events:none;}
+.header-inner{position:relative;z-index:1;}
+header h1{font-size:clamp(1.3rem,4vw,2rem);font-weight:800;letter-spacing:-.3px;}
+.header-sub{font-size:.82rem;opacity:.88;margin-top:6px;font-family:'Sarabun',sans-serif;}
+.header-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:12px;}
+.hchip{background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.35);padding:3px 12px;border-radius:50px;font-size:.74rem;font-weight:700;}
+
+nav{display:flex;overflow-x:auto;scrollbar-width:none;background:#fff;border-bottom:2px solid var(--border);position:sticky;top:0;z-index:100;box-shadow:0 2px 10px rgba(79,70,229,.08);}
+nav::-webkit-scrollbar{display:none;}
+.tab{flex-shrink:0;padding:13px 16px;font-size:.8rem;font-weight:700;color:var(--soft);cursor:pointer;border:none;border-bottom:3px solid transparent;background:none;font-family:'Quicksand',sans-serif;white-space:nowrap;transition:all .2s;}
+.tab:hover{color:var(--coral);background:var(--coral-p);}
+.tab.active{color:var(--coral);border-bottom-color:var(--coral);}
+
+.sec{display:none;max-width:920px;margin:0 auto;padding:24px 14px;}
+.sec.on{display:block;animation:fadeUp .3s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.sec-h{font-size:1.25rem;font-weight:800;color:var(--coral-d);display:flex;align-items:center;gap:8px;margin-bottom:18px;}
+
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:20px;margin-bottom:18px;border:1px solid var(--border);}
+.card-title{font-size:.93rem;font-weight:700;color:var(--coral-d);padding-bottom:10px;margin-bottom:14px;border-bottom:2px dashed #FFD0D0;font-family:'Sarabun',sans-serif;}
+
+.gt{width:100%;border-collapse:collapse;font-size:.86rem;}
+.gt th{background:linear-gradient(135deg,var(--coral),var(--coral-d));color:#fff;padding:9px 11px;text-align:left;}
+.gt th:first-child{border-radius:8px 0 0 0;} .gt th:last-child{border-radius:0 8px 0 0;}
+.gt td{padding:9px 11px;border-bottom:1px solid var(--border);}
+.gt tr:nth-child(even) td{background:#FFF9F9;}
+.gt tr:hover td{background:var(--coral-p);transition:.15s;}
+.kw{font-weight:800;color:var(--slate);} .th{color:#B45309;font-family:'Sarabun',sans-serif;font-weight:600;} .em{font-weight:800;color:var(--coral-d);}
+
+.rule{border-left:4px solid var(--coral);background:var(--coral-p);border-radius:0 12px 12px 0;padding:12px 15px;margin:10px 0;font-size:.86rem;line-height:1.8;}
+.rule b{color:var(--coral-d);}
+.rule.indigo{border-color:var(--indigo);background:var(--indigo-p);} .rule.indigo b{color:var(--indigo-d);}
+
+.sbox-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:12px 0;}
+.sbox{border-radius:12px;padding:13px;}
+.sbox.pos{background:#EFF6FF;border:1.5px solid #93C5FD;} .sbox.neg{background:var(--rose-l);border:1.5px solid #FCA5A5;} .sbox.que{background:var(--amber-l);border:1.5px solid #FCD34D;}
+.sbox h4{font-size:.74rem;font-weight:800;text-transform:uppercase;letter-spacing:.6px;margin-bottom:7px;}
+.sbox.pos h4{color:#1D4ED8;} .sbox.neg h4{color:#BE123C;} .sbox.que h4{color:#92400E;}
+.sbox .form{font-size:.82rem;font-weight:700;color:var(--slate);margin-bottom:5px;}
+.sbox .eg{font-size:.8rem;color:var(--mid);} .sbox .eg b{color:var(--coral-d);font-weight:800;}
+
+/* Feeling cards */
+.feel-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px;margin-top:12px;}
+.feel-card{border-radius:12px;padding:12px 14px;text-align:center;cursor:pointer;transition:.2s;user-select:none;}
+.feel-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-l);}
+.feel-card .emoji{font-size:1.6rem;margin-bottom:6px;}
+.feel-card .word{font-size:.9rem;font-weight:800;}
+.feel-card .thai{font-size:.76rem;font-family:'Sarabun',sans-serif;margin-top:2px;opacity:.75;}
+.feel-card .feel-eg{font-size:.78rem;font-family:'Sarabun',sans-serif;line-height:1.5;margin-top:8px;display:none;text-align:left;}
+.feel-card.f1{background:#FFF0F6;border:1.5px solid #F9A8D4;} .feel-card.f1 .word{color:#BE185D;}
+.feel-card.f2{background:#FFFBEB;border:1.5px solid #FCD34D;} .feel-card.f2 .word{color:#92400E;}
+.feel-card.f3{background:#EEF2FF;border:1.5px solid #A5B4FC;} .feel-card.f3 .word{color:#3730A3;}
+.feel-card.f4{background:#F0FDF4;border:1.5px solid #86EFAC;} .feel-card.f4 .word{color:#166534;}
+.feel-card.f5{background:#FFF5F5;border:1.5px solid #FCA5A5;} .feel-card.f5 .word{color:#991B1B;}
+.feel-card.f6{background:#F0F9FF;border:1.5px solid #7DD3FC;} .feel-card.f6 .word{color:#0369A1;}
+.feel-card.f7{background:#FDF4FF;border:1.5px solid #D8B4FE;} .feel-card.f7 .word{color:#7E22CE;}
+.feel-card.f8{background:#F0FDFA;border:1.5px solid #6EE7B7;} .feel-card.f8 .word{color:#065F46;}
+
+/* Response grid */
+.resp-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px;}
+.resp-box{border-radius:12px;padding:14px;}
+.resp-box.accept{background:#F0FDF4;border:2px solid #86EFAC;}
+.resp-box.decline{background:var(--rose-l);border:2px solid #FCA5A5;}
+.resp-box h4{font-size:.8rem;font-weight:800;margin-bottom:10px;text-transform:uppercase;letter-spacing:.5px;}
+.resp-box.accept h4{color:#166534;} .resp-box.decline h4{color:#BE123C;}
+.resp-item{font-size:.83rem;font-weight:600;padding:5px 0;border-bottom:1px dashed rgba(0,0,0,.08);}
+.resp-item:last-child{border:none;}
+.resp-thai{font-size:.74rem;font-family:'Sarabun',sans-serif;color:var(--soft);}
+
+/* Chat bubbles */
+.chat-wrap{display:flex;flex-direction:column;gap:10px;padding:4px 0;}
+.chat-bubble{display:flex;gap:10px;align-items:flex-end;}
+.chat-bubble.right{flex-direction:row-reverse;}
+.avatar{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.1);}
+.av-a{background:linear-gradient(135deg,var(--coral),#FF8E53);}
+.av-b{background:linear-gradient(135deg,var(--indigo),#7C3AED);}
+.av-dad{background:linear-gradient(135deg,#10B981,#059669);}
+.av-lily{background:linear-gradient(135deg,#F59E0B,#D97706);}
+.av-jack{background:linear-gradient(135deg,#6366F1,#4F46E5);}
+.bubble{max-width:72%;padding:10px 14px;border-radius:18px;font-size:.87rem;font-weight:600;line-height:1.55;}
+.bubble.left{background:#fff;border:1.5px solid var(--border);border-bottom-left-radius:4px;}
+.bubble.right-b{background:linear-gradient(135deg,var(--indigo),#7C3AED);color:#fff;border-bottom-right-radius:4px;}
+.bubble.right-coral{background:linear-gradient(135deg,var(--coral),#FF8E53);color:#fff;border-bottom-right-radius:4px;}
+.bubble.right-amber{background:linear-gradient(135deg,#F59E0B,#D97706);color:#fff;border-bottom-right-radius:4px;}
+.bubble.right-green{background:linear-gradient(135deg,#10B981,#059669);color:#fff;border-bottom-right-radius:4px;}
+.bubble b{font-weight:800;}
+.chat-col{display:flex;flex-direction:column;}
+.chat-col.r{align-items:flex-end;}
+.speaker{font-size:.7rem;font-weight:700;color:var(--soft);margin-bottom:3px;padding:0 4px;}
+
+/* Dialogue completion */
+.dc-chat{display:flex;flex-direction:column;gap:10px;}
+.dc-bubble{display:flex;gap:8px;align-items:flex-start;}
+.dc-bubble.right{flex-direction:row-reverse;}
+.dc-av{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0;box-shadow:0 1px 4px rgba(0,0,0,.12);}
+.dc-text{max-width:78%;background:#fff;border:1.5px solid var(--border);border-radius:14px;padding:9px 13px;font-size:.86rem;font-weight:600;line-height:1.7;color:var(--slate);}
+.dc-bubble.right .dc-text{background:var(--indigo-p);border-color:var(--indigo-l);}
+.dc-name{font-size:.68rem;font-weight:700;color:var(--soft);margin-bottom:3px;padding:0 2px;}
+.dc-name.r{text-align:right;}
+select.dc-blank{
+  border:none;border-bottom:2.5px solid var(--coral);background:var(--coral-p);
+  padding:3px 28px 3px 8px;font-family:'Quicksand',sans-serif;font-size:.85rem;font-weight:700;
+  color:var(--slate);border-radius:6px 6px 0 0;outline:none;cursor:pointer;
+  appearance:none;-webkit-appearance:none;transition:.2s;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10'%3E%3Cpath fill='%23FF6B6B' d='M5 7L1 2h8z'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 7px center;
+  background-color:var(--coral-p);
+}
+select.dc-blank:focus{background-color:var(--coral-l);}
+select.dc-blank.correct{background-color:var(--green-l);border-bottom-color:var(--green);color:#065F46;}
+select.dc-blank.wrong{background-color:var(--rose-l);border-bottom-color:var(--rose);color:#9F1239;}
+.dc-explain{margin-top:5px;padding:7px 12px;border-radius:8px;font-size:.8rem;font-family:'Sarabun',sans-serif;display:none;}
+.dc-explain.show{display:block;}
+.dc-explain.ok{background:var(--green-l);border-left:3px solid var(--green);color:#065F46;}
+.dc-explain.no{background:var(--rose-l);border-left:3px solid var(--rose);color:#9F1239;}
+
+/* Situation cards */
+.sm-grid{display:flex;flex-direction:column;gap:14px;}
+.sm-item{border-radius:14px;border:2px solid var(--border);overflow:hidden;}
+.sm-sit{background:linear-gradient(135deg,var(--indigo-p),#EDE9FE);padding:13px 16px;font-size:.88rem;font-weight:600;color:var(--indigo-d);border-bottom:1px solid var(--indigo-l);}
+.sm-sit .sit-label{font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--indigo);display:block;margin-bottom:4px;}
+.sm-opts{display:flex;flex-direction:column;}
+.sm-opt{padding:11px 16px;font-size:.86rem;font-weight:600;cursor:pointer;border:none;background:#fff;text-align:left;font-family:'Quicksand',sans-serif;border-top:1px solid var(--border);transition:all .15s;color:var(--slate);display:flex;align-items:center;gap:10px;}
+.sm-opt:hover{background:var(--coral-p);color:var(--coral-d);}
+.sm-opt .opt-letter{width:22px;height:22px;border-radius:50%;background:var(--border);color:var(--soft);display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:800;flex-shrink:0;transition:.15s;}
+.sm-opt:hover .opt-letter{background:var(--coral-l);color:var(--coral-d);}
+.sm-opt.correct-opt{background:var(--green-l);color:#065F46;} .sm-opt.correct-opt .opt-letter{background:var(--green);color:#fff;}
+.sm-opt.wrong-opt{background:var(--rose-l);color:#9F1239;} .sm-opt.wrong-opt .opt-letter{background:var(--rose);color:#fff;}
+.sm-opt:disabled{cursor:default;}
+.sm-explain{padding:10px 16px;font-size:.82rem;border-top:1px solid var(--border);font-family:'Sarabun',sans-serif;display:none;line-height:1.6;}
+.sm-explain.show{display:block;}
+.sm-explain.ok{background:var(--green-l);color:#065F46;} .sm-explain.no{background:var(--rose-l);color:#9F1239;}
+
+/* MCQ */
+.mcq-card{border-radius:var(--r);border:2px solid var(--border);overflow:hidden;margin-bottom:14px;}
+.mcq-q{background:linear-gradient(135deg,var(--coral-p),#FFF0F6);padding:14px 16px;font-size:.9rem;font-weight:700;color:var(--slate);}
+.mcq-q .qnum{font-size:.75rem;font-weight:800;color:var(--coral);text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:5px;}
+.mcq-opts{display:flex;flex-direction:column;}
+.mcq-opt{padding:11px 16px;font-size:.86rem;font-weight:600;cursor:pointer;border:none;background:#fff;text-align:left;font-family:'Quicksand',sans-serif;border-top:1px solid var(--border);transition:all .15s;color:var(--slate);display:flex;align-items:center;gap:10px;}
+.mcq-opt:hover{background:var(--coral-p);}
+.mcq-opt .letter{width:26px;height:26px;border-radius:50%;background:var(--border);color:var(--soft);display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:800;flex-shrink:0;transition:.15s;}
+.mcq-opt.correct-opt{background:var(--green-l);} .mcq-opt.correct-opt .letter{background:var(--green);color:#fff;}
+.mcq-opt.wrong-opt{background:var(--rose-l);} .mcq-opt.wrong-opt .letter{background:var(--rose);color:#fff;}
+.mcq-opt:disabled{cursor:default;}
+.mcq-explain{padding:10px 16px;font-size:.82rem;font-family:'Sarabun',sans-serif;border-top:1px solid var(--border);display:none;line-height:1.6;}
+.mcq-explain.show{display:block;}
+.mcq-explain.ok{background:var(--green-l);color:#065F46;} .mcq-explain.no{background:var(--rose-l);color:#9F1239;}
+
+.prog-wrap{height:6px;background:var(--border);border-radius:3px;margin:10px 0;}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--coral),var(--indigo));border-radius:3px;transition:width .4s;}
+
+.score-box{text-align:center;padding:24px;border-radius:var(--r);margin-top:14px;display:none;}
+.score-box.show{display:block;animation:fadeUp .4s ease;}
+.score-box.exc{background:linear-gradient(135deg,var(--green-l),#fff);border:2px solid var(--green);}
+.score-box.good{background:linear-gradient(135deg,var(--indigo-p),#fff);border:2px solid var(--indigo);}
+.score-box.fair{background:linear-gradient(135deg,var(--amber-l),#fff);border:2px solid var(--amber);}
+.score-box.poor{background:linear-gradient(135deg,var(--rose-l),#fff);border:2px solid var(--rose);}
+.score-num{font-size:3.2rem;font-weight:800;color:var(--coral-d);}
+.score-lbl{font-size:1rem;font-weight:700;margin-top:4px;}
+.score-msg{font-size:.85rem;color:var(--soft);margin-top:5px;}
+
+.btn{padding:10px 22px;border-radius:50px;border:none;font-family:'Quicksand',sans-serif;font-size:.88rem;font-weight:700;cursor:pointer;transition:all .2s;}
+.btn-coral{background:linear-gradient(135deg,var(--coral),var(--coral-d));color:#fff;box-shadow:0 4px 12px rgba(255,107,107,.35);}
+.btn-coral:hover{transform:translateY(-2px);}
+.btn-indigo{background:linear-gradient(135deg,var(--indigo),var(--indigo-d));color:#fff;box-shadow:0 4px 12px rgba(79,70,229,.3);}
+.btn-out{background:#fff;color:var(--coral);border:2px solid var(--coral);}
+.btn-out:hover{background:var(--coral-p);}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;}
+
+@media(max-width:600px){
+  .resp-grid{grid-template-columns:1fr;} .sbox-row{grid-template-columns:1fr;}
+  .feel-grid{grid-template-columns:repeat(2,1fr);}
+  .tab{padding:11px 11px;font-size:.75rem;} .card{padding:14px;}
+  .gt{font-size:.8rem;} .gt td,.gt th{padding:7px 8px;}
+  .bubble{max-width:82%;} .dc-text{max-width:82%;}
+  .score-num{font-size:2.5rem;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <h1>💬 Lesson 3: Let's Talk</h1>
+    <div class="header-sub">Wants, Feelings &amp; Suggestions | Elementary–Pre-Intermediate</div>
+    <div class="header-chips">
+      <span class="hchip">want to</span><span class="hchip">feel like</span>
+      <span class="hchip">Let's</span><span class="hchip">How about</span><span class="hchip">Why don't we</span>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <button class="tab active" onclick="go('s1',this)">💙 Want to</button>
+  <button class="tab" onclick="go('s2',this)">😊 Feel like</button>
+  <button class="tab" onclick="go('s3',this)">💡 Suggestions</button>
+  <button class="tab" onclick="go('s4',this)">🗣️ Responding</button>
+  <button class="tab" onclick="go('s5',this)">💬 Dialogues</button>
+  <button class="tab" onclick="go('s6',this)">✏️ Complete It</button>
+  <button class="tab" onclick="go('s7',this)">🎯 Situations</button>
+  <button class="tab" onclick="go('s8',this)">📝 MCQ Quiz</button>
+</nav>
+
+<!-- S1 WANT TO -->
+<div class="sec on" id="s1">
+  <div class="sec-h">💙 Section 1: Expressing Wants – การแสดงความต้องการ</div>
+  <div class="card">
+    <div class="card-title">1.1 Want to + Verb</div>
+    <div class="sbox-row">
+      <div class="sbox pos"><h4>✅ Positive</h4><div class="form">Subject + <b>want(s) to</b> + V</div><div class="eg">I <b>want to</b> eat pizza. / She <b>wants to</b> study abroad.</div></div>
+      <div class="sbox neg"><h4>❌ Negative</h4><div class="form">Subject + <b>don't/doesn't want to</b> + V</div><div class="eg">I <b>don't want to</b> stay home today.</div></div>
+      <div class="sbox que"><h4>❓ Question</h4><div class="form"><b>Do/Does</b> + subject + <b>want to</b> + V?</div><div class="eg"><b>Do</b> you <b>want to</b> go shopping?</div></div>
+    </div>
+    <div class="rule">⚠️ หลัง <b>want to</b> ต้องตามด้วย <b>base verb</b> เสมอ<br>❌ I want to <b>going</b> → ✅ I want to <b>go</b> &nbsp;|&nbsp; ❌ She wants to <b>eats</b> → ✅ She wants to <b>eat</b></div>
+  </div>
+  <div class="card">
+    <div class="card-title">1.2 Would like to + Verb (สุภาพกว่า want to)</div>
+    <table class="gt">
+      <thead><tr><th>Structure</th><th>ภาษาไทย</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td class="kw">I <b>would like to</b> + V</td><td class="th">ฉันอยากจะ... (สุภาพ)</td><td>I <b class="em">would like to</b> make a reservation.</td></tr>
+        <tr><td class="kw">I<b>'d like to</b> + V</td><td class="th">ย่อรูปจาก would</td><td>I<b class="em">'d like to</b> try that new restaurant.</td></tr>
+        <tr><td class="kw"><b>Would</b> you <b>like to</b> + V?</td><td class="th">คุณต้องการจะ...ไหม?</td><td><b class="em">Would</b> you <b class="em">like to</b> join us?</td></tr>
+      </tbody>
+    </table>
+    <div class="rule indigo">💡 <b>Tip:</b> ใช้ <b>would like to</b> ในสถานการณ์ทางการ (ร้านอาหาร, โรงแรม) ส่วน <b>want to</b> ใช้กับเพื่อนสนิทหรือครอบครัว</div>
+  </div>
+  <div class="card">
+    <div class="card-title">1.3 Want + Noun (ต้องการสิ่งของ)</div>
+    <table class="gt">
+      <thead><tr><th>Structure</th><th>ภาษาไทย</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td class="kw">I <b>want</b> + noun</td><td class="th">ฉันต้องการ...</td><td>I <b class="em">want</b> a glass of water.</td></tr>
+        <tr><td class="kw">She <b>wants</b> + noun</td><td class="th">เขาต้องการ...</td><td>She <b class="em">wants</b> a new phone.</td></tr>
+        <tr><td class="kw">Do you <b>want</b> + noun?</td><td class="th">คุณต้องการ...ไหม?</td><td>Do you <b class="em">want</b> some coffee?</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- S2 FEEL LIKE -->
+<div class="sec" id="s2">
+  <div class="sec-h">😊 Section 2: Expressing Feelings – การแสดงความรู้สึก</div>
+  <div class="card">
+    <div class="card-title">2.1 Feel like + V-ing / Noun</div>
+    <table class="gt">
+      <thead><tr><th>Structure</th><th>ภาษาไทย</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td class="kw">I <b>feel like</b> + V-ing</td><td class="th">ฉันอยากจะ...</td><td>I <b class="em">feel like eating</b> something spicy.</td></tr>
+        <tr><td class="kw">I <b>feel like</b> + noun</td><td class="th">ฉันอยากได้...</td><td>I <b class="em">feel like</b> a hot drink.</td></tr>
+        <tr><td class="kw">I <b>don't feel like</b> + V-ing</td><td class="th">ฉันไม่อยากจะ...</td><td>I <b class="em">don't feel like going</b> out tonight.</td></tr>
+        <tr><td class="kw">Do you <b>feel like</b> + V-ing?</td><td class="th">คุณอยากจะ...ไหม?</td><td>Do you <b class="em">feel like watching</b> a movie?</td></tr>
+      </tbody>
+    </table>
+    <div class="rule">⚠️ หลัง <b>feel like</b> ต้องตามด้วย <b>V-ing</b> หรือ <b>noun</b> เสมอ<br>❌ I feel like <b>eat</b> → ✅ I feel like <b>eating</b> &nbsp;|&nbsp; ❌ I feel like <b>to go</b> → ✅ I feel like <b>going</b></div>
+  </div>
+  <div class="card">
+    <div class="card-title">2.2 Common Feelings – คลิกการ์ดเพื่อดูตัวอย่างประโยค 👆</div>
+    <div class="feel-grid" id="feel-grid"></div>
+  </div>
+</div>
+
+<!-- S3 SUGGESTIONS -->
+<div class="sec" id="s3">
+  <div class="sec-h">💡 Section 3: Making Suggestions – การเสนอแนะ</div>
+  <div class="card">
+    <div class="card-title">3.1 Let's + Verb — มา...กันเถอะ</div>
+    <table class="gt">
+      <thead><tr><th>Structure</th><th>ภาษาไทย</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td class="kw"><b>Let's</b> + V</td><td class="th">= ชวนทำ (...กันเถอะ)</td><td><b class="em">Let's</b> go to the beach!</td></tr>
+        <tr><td class="kw"><b>Let's not</b> + V</td><td class="th">= เสนอว่าอย่าทำเลย (อย่า...เลย)</td><td><b class="em">Let's not</b> waste any more time.</td></tr>
+        <tr><td class="kw"><b>Let's</b> + V, <b>shall we?</b></td><td class="th">= ชวนทำ (...กันเถอะ ดีไหม?)</td><td><b class="em">Let's</b> take a break, <b class="em">shall we?</b></td></tr>
+      </tbody>
+    </table>
+    <div class="rule">⚠️ <b>Let's = Let us</b> — หลัง Let's ใช้ <b>base verb</b> โดยตรง ไม่มี <b>to</b><br>❌ Let's <b>to go</b> / Let's <b>going</b> → ✅ Let's <b>go</b></div>
+  </div>
+  <div class="card">
+    <div class="card-title">3.2 How about / What about + V-ing?</div>
+    <table class="gt">
+      <thead><tr><th>Structure</th><th>ภาษาไทย</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td class="kw"><b>How about</b> + V-ing?</td><td class="th">= เสนอ (แล้ว...ล่ะ? / ลอง...ดูไหม?)</td><td><b class="em">How about</b> going to the cinema?</td></tr>
+        <tr><td class="kw"><b>How about</b> + noun?</td><td class="th">= เสนอ (แล้ว...ล่ะ?)</td><td><b class="em">How about</b> Thai food tonight?</td></tr>
+        <tr><td class="kw"><b>What about</b> + V-ing?</td><td class="th">= เสนอ (แล้ว...ล่ะ?)</td><td><b class="em">What about</b> trying that new café?</td></tr>
+      </tbody>
+    </table>
+    <div class="rule">⚠️ หลัง <b>How about / What about</b> ต้องตามด้วย <b>V-ing</b> หรือ <b>noun</b><br>❌ How about <b>go</b> → ✅ How about <b>going</b> &nbsp;|&nbsp; ❌ What about <b>to eat</b> → ✅ What about <b>eating</b></div>
+  </div>
+  <div class="card">
+    <div class="card-title">3.3 Why don't we/you + Verb?</div>
+    <table class="gt">
+      <thead><tr><th>Structure</th><th>ภาษาไทย</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td class="kw"><b>Why don't we</b> + V?</td><td class="th">= เสนอ (ทำไมเราไม่...กันล่ะ?)</td><td><b class="em">Why don't we</b> try the new Thai restaurant?</td></tr>
+        <tr><td class="kw"><b>Why don't you</b> + V?</td><td class="th">= เสนอ เชิงแนะนำ (ทำไมคุณไม่...ล่ะ?)</td><td><b class="em">Why don't you</b> ask the teacher for help?</td></tr>
+        <tr><td class="kw"><b>Why not</b> + V?</td><td class="th">= เสนอ (ทำไมไม่...ล่ะ?) (ย่อ)</td><td><b class="em">Why not</b> take the bus instead?</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <div class="card-title">3.4 Other Useful Suggestions</div>
+    <table class="gt">
+      <thead><tr><th>Expression</th><th>ภาษาไทย</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td class="kw"><b>Shall we</b> + V?</td><td class="th">= เสนอ (เราจะ...กันดีไหม?)</td><td><b class="em">Shall we</b> go for a walk?</td></tr>
+        <tr><td class="kw"><b>We could</b> + V</td><td class="th">= เสนอความเป็นไปได้ (เราน่าจะ...)</td><td><b class="em">We could</b> watch a movie tonight.</td></tr>
+        <tr><td class="kw"><b>What if we</b> + V?</td><td class="th">= เสนอทางเลือกที่เป็นไปได้ (จะเป็นยังไงถ้าเรา...?)</td><td><b class="em">What if we</b> order food in?</td></tr>
+        <tr><td class="kw"><b>I suggest</b> + V-ing</td><td class="th">= แนะนำ (ฉันแนะนำว่า...)</td><td><b class="em">I suggest</b> leaving early to avoid traffic.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- S4 RESPONDING -->
+<div class="sec" id="s4">
+  <div class="sec-h">🗣️ Section 4: Responding to Suggestions</div>
+  <div class="card">
+    <div class="card-title">4.1 Accepting ✅ & Declining ❌</div>
+    <div class="resp-grid">
+      <div class="resp-box accept">
+        <h4>✅ Accepting – ตอบรับ</h4>
+        <div class="resp-item">That's a great idea! <div class="resp-thai">นั่นเป็นความคิดที่ดีมาก! — Enthusiastic</div></div>
+        <div class="resp-item">Sounds good! <div class="resp-thai">ฟังดูดีนะ! — Casual</div></div>
+        <div class="resp-item">I'd love to! <div class="resp-thai">ฉันอยากไป/ทำเลย! — Enthusiastic</div></div>
+        <div class="resp-item">Sure, why not? <div class="resp-thai">แน่นอน ทำไมจะไม่ล่ะ! — Casual</div></div>
+        <div class="resp-item">That sounds like fun! <div class="resp-thai">ฟังดูสนุกนะ! — Enthusiastic</div></div>
+        <div class="resp-item">Great, let's do it! <div class="resp-thai">เยี่ยม ทำตามนั้นเลย! — Enthusiastic</div></div>
+        <div class="resp-item">I'm in! <div class="resp-thai">ฉันเอาด้วยคน! — Very casual</div></div>
+      </div>
+      <div class="resp-box decline">
+        <h4>❌ Declining – ปฏิเสธ</h4>
+        <div class="resp-item">I'd rather not. <div class="resp-thai">ฉันขอไม่ไป/ไม่ทำดีกว่า — Polite</div></div>
+        <div class="resp-item">Maybe another time. <div class="resp-thai">ไว้คราวหน้าดีกว่า — Polite</div></div>
+        <div class="resp-item">I don't really feel like it. <div class="resp-thai">ฉันไม่ค่อยอยากเท่าไหร่ — Honest</div></div>
+        <div class="resp-item">Sorry, I can't make it. <div class="resp-thai">ขอโทษนะ ฉันไปไม่ได้ — Apologetic</div></div>
+        <div class="resp-item">That doesn't sound like me. <div class="resp-thai">ไม่ค่อยใช่แนวฉันเท่าไหร่ — Casual</div></div>
+        <div class="resp-item">I'm not really up for that. <div class="resp-thai">ฉันไม่ค่อยอยากทำแบบนั้น — Casual</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">4.2 Counter-Suggestions – เสนอแนะทางเลือก</div>
+    <table class="gt">
+      <thead><tr><th>Expression</th><th>ภาษาไทย</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td class="kw"><b>Actually, how about...?</b></td><td class="th">= จริงๆแล้ว ถ้าเป็น...ล่ะ?</td><td>Actually, <b class="em">how about</b> staying in tonight?</td></tr>
+        <tr><td class="kw"><b>Instead of... why don't we...?</b></td><td class="th">= แทนที่จะ...ทำไมเราไม่...ล่ะ?</td><td>Instead of the cinema, <b class="em">why don't we</b> stream a movie?</td></tr>
+        <tr><td class="kw"><b>What about... instead?</b></td><td class="th">= แล้วถ้า...แทนล่ะ?</td><td><b class="em">What about</b> pizza instead?</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- S5 DIALOGUES -->
+<div class="sec" id="s5">
+  <div class="sec-h">💬 Section 5: Dialogues in Context</div>
+  <div class="card">
+    <div class="card-title">Dialogue A – Weekend Plans 🏙️</div>
+    <div class="chat-wrap">
+      <div class="chat-bubble"><div class="avatar av-a">👧</div><div class="chat-col"><div class="speaker">Maya</div><div class="bubble left">I'm so bored! I <b>don't feel like</b> staying home today.</div></div></div>
+      <div class="chat-bubble right"><div class="avatar av-b">👦</div><div class="chat-col r"><div class="speaker">Ben</div><div class="bubble right-b">Me too. <b>Let's</b> go somewhere fun!</div></div></div>
+      <div class="chat-bubble"><div class="avatar av-a">👧</div><div class="chat-col"><div class="speaker">Maya</div><div class="bubble left"><b>How about</b> going to Nimman Road? There's a new café there.</div></div></div>
+      <div class="chat-bubble right"><div class="avatar av-b">👦</div><div class="chat-col r"><div class="speaker">Ben</div><div class="bubble right-b">That <b>sounds great!</b> I <b>want to</b> try their signature coffee.</div></div></div>
+      <div class="chat-bubble"><div class="avatar av-a">👧</div><div class="chat-col"><div class="speaker">Maya</div><div class="bubble left">And <b>why don't we</b> walk around the market too?</div></div></div>
+      <div class="chat-bubble right"><div class="avatar av-b">👦</div><div class="chat-col r"><div class="speaker">Ben</div><div class="bubble right-b"><b>I'm in!</b> Let me get ready.</div></div></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">Dialogue B – Lunch Plans 🍱</div>
+    <div class="chat-wrap">
+      <div class="chat-bubble"><div class="avatar av-a">👩</div><div class="chat-col"><div class="speaker">Sara</div><div class="bubble left">I'm <b>feeling</b> a bit hungry. It's almost noon.</div></div></div>
+      <div class="chat-bubble right"><div class="avatar av-b">👨</div><div class="chat-col r"><div class="speaker">Tom</div><div class="bubble right-b">Same here. <b>Shall we</b> go for lunch?</div></div></div>
+      <div class="chat-bubble"><div class="avatar av-a">👩</div><div class="chat-col"><div class="speaker">Sara</div><div class="bubble left">Sure! <b>How about</b> the new Japanese place?</div></div></div>
+      <div class="chat-bubble right"><div class="avatar av-b">👨</div><div class="chat-col r"><div class="speaker">Tom</div><div class="bubble right-b">Hmm, I <b>don't really feel like</b> Japanese today. <b>What about</b> Thai food instead?</div></div></div>
+      <div class="chat-bubble"><div class="avatar av-a">👩</div><div class="chat-col"><div class="speaker">Sara</div><div class="bubble left">That works! <b>Why don't we</b> try that som tam restaurant on the corner?</div></div></div>
+      <div class="chat-bubble right"><div class="avatar av-b">👨</div><div class="chat-col r"><div class="speaker">Tom</div><div class="bubble right-b"><b>Sounds good!</b> Let's go.</div></div></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">Dialogue C – Evening Plans 🎲</div>
+    <div class="chat-wrap">
+      <div class="chat-bubble"><div class="avatar av-dad">👨</div><div class="chat-col"><div class="speaker">Dad</div><div class="bubble left">Kids, <b>what do you want to do</b> this evening?</div></div></div>
+      <div class="chat-bubble right"><div class="avatar av-lily">👧</div><div class="chat-col r"><div class="speaker">Lily</div><div class="bubble right-amber">I <b>feel like</b> watching a movie!</div></div></div>
+      <div class="chat-bubble"><div class="avatar av-jack">👦</div><div class="chat-col"><div class="speaker">Jack</div><div class="bubble left"><b>I'd rather not.</b> I'm tired of movies. <b>How about</b> playing board games instead?</div></div></div>
+      <div class="chat-bubble right"><div class="avatar av-lily">👧</div><div class="chat-col r"><div class="speaker">Lily</div><div class="bubble right-amber"><b>That sounds like fun!</b> Which game?</div></div></div>
+      <div class="chat-bubble"><div class="avatar av-jack">👦</div><div class="chat-col"><div class="speaker">Jack</div><div class="bubble left"><b>Why don't we</b> try the new one Grandma gave us?</div></div></div>
+      <div class="chat-bubble right"><div class="avatar av-dad">👨</div><div class="chat-col r"><div class="speaker">Dad</div><div class="bubble right-green"><b>Great idea!</b> I<b>'d like to</b> join too. <b>Let's</b> set it up after dinner.</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- S6 COMPLETE IT -->
+<div class="sec" id="s6">
+  <div class="sec-h">✏️ Activity: Complete the Dialogue</div>
+  <div class="card" style="background:var(--coral-p);border-color:#FFD0D0;">
+    <p style="font-size:.86rem;color:var(--coral-d);">📌 เลือกคำที่ถูกต้องจาก dropdown ในแต่ละช่อง แล้วกด <b>Check</b> เพื่อดูเฉลยพร้อมคำอธิบาย</p>
+  </div>
+  <div class="card">
+    <div class="card-title">Planning a Trip – วางแผนการเดินทาง ✈️</div>
+    <div class="dc-chat" id="dc-chat"></div>
+    <div class="btn-row">
+      <button class="btn btn-coral" onclick="checkDc()">✅ Check Answers</button>
+      <button class="btn btn-out" onclick="resetDc()">🔄 Reset</button>
+    </div>
+    <div class="prog-wrap"><div class="prog-fill" id="dc-prog" style="width:0%"></div></div>
+    <div class="score-box" id="dc-score"></div>
+  </div>
+</div>
+
+<!-- S7 SITUATIONS -->
+<div class="sec" id="s7">
+  <div class="sec-h">🎯 Activity: What Would You Say?</div>
+  <div class="card" style="background:var(--indigo-p);border-color:var(--indigo-l);">
+    <p style="font-size:.86rem;color:var(--indigo-d);">📌 อ่านสถานการณ์แล้ว <b>คลิกเลือก</b> expression ที่เหมาะสมที่สุด</p>
+  </div>
+  <div class="sm-grid" id="sm-grid"></div>
+  <div class="btn-row">
+    <button class="btn btn-indigo" onclick="showSmScore()">📊 Show Score</button>
+    <button class="btn btn-out" style="color:var(--indigo);border-color:var(--indigo);" onclick="resetSm()">🔄 Reset</button>
+  </div>
+  <div class="score-box" id="sm-score"></div>
+</div>
+
+<!-- S8 MCQ -->
+<div class="sec" id="s8">
+  <div class="sec-h">📝 MCQ Quiz – Choose the Best Answer</div>
+  <div class="card" style="background:var(--coral-p);border-color:#FFD0D0;">
+    <p style="font-size:.86rem;color:var(--coral-d);">📌 คลิกเลือกคำตอบที่ถูกต้อง ดูเฉลยพร้อมคำอธิบายทันที</p>
+    <div class="prog-wrap" style="margin-top:10px;"><div class="prog-fill" id="mcq-prog" style="width:0%"></div></div>
+    <p id="mcq-prog-txt" style="font-size:.78rem;color:var(--soft);margin-top:3px;">Answered: 0 / 8</p>
+  </div>
+  <div id="mcq-container"></div>
+  <div class="btn-row">
+    <button class="btn btn-coral" onclick="showMcqScore()">📊 Show My Score</button>
+    <button class="btn btn-out" onclick="resetMcq()">🔄 Retake</button>
+  </div>
+  <div class="score-box" id="mcq-score"></div>
+</div>
+
+<script>
+function go(id,btn){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('on');
+  btn.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ── FEELING CARDS ──
+const feelings=[
+  {e:'😴',w:'tired',th:'เหนื่อย / ง่วง',eg:'I <b>feel tired</b> after a long day at work.',cls:'f1'},
+  {e:'🤤',w:'hungry',th:'หิว',eg:'She <b>feels hungry</b> — let\'s go eat something!',cls:'f2'},
+  {e:'😒',w:'bored',th:'เบื่อ',eg:'He <b>feels bored</b> at home. <b>How about</b> going out?',cls:'f3'},
+  {e:'🤩',w:'excited',th:'ตื่นเต้น',eg:'We <b>feel excited</b> about the trip to Pai!',cls:'f4'},
+  {e:'😟',w:'nervous',th:'กังวล / ประหม่า',eg:'I <b>feel nervous</b> before giving a presentation.',cls:'f5'},
+  {e:'😊',w:'happy',th:'มีความสุข',eg:'They <b>feel happy</b> today. <b>Let\'s</b> celebrate!',cls:'f6'},
+  {e:'😠',w:'upset',th:'หงุดหงิด / เศร้าใจ',eg:'She <b>feels upset</b> about the bad news.',cls:'f7'},
+  {e:'🤒',w:'under the weather',th:'ไม่ค่อยสบาย',eg:'I\'m <b>feeling under the weather</b> today — I\'d rather stay home.',cls:'f8'},
+];
+function buildFeelings(){
+  document.getElementById('feel-grid').innerHTML=feelings.map((f,i)=>`
+    <div class="feel-card ${f.cls}" onclick="toggleFeel(${i})" id="fc${i}">
+      <div class="emoji">${f.e}</div>
+      <div class="word">${f.w}</div>
+      <div class="thai">${f.th}</div>
+      <div class="feel-eg" id="feg${i}">${f.eg}</div>
+    </div>`).join('');
+}
+function toggleFeel(i){
+  const eg=document.getElementById('feg'+i);
+  const showing=eg.style.display==='block';
+  feelings.forEach((_,j)=>document.getElementById('feg'+j).style.display='none');
+  if(!showing) eg.style.display='block';
+}
+
+// ── DIALOGUE COMPLETION ──
+const dcData=[
+  {sp:'Ann',side:'left',av:'av-a',em:'👩',
+   text:'I\'m so bored this holiday. I really {1} do something fun.',
+   blanks:{1:{ans:'want to',opts:['want to','feel like','Let\'s','How about'],
+     exp:'<b>want to</b> + base verb — "I really want to do..." = อยากจะทำบางอย่าง (ตามด้วย base verb "do" ✅)'}}},
+  {sp:'Bob',side:'right',av:'av-b',em:'👨',
+   text:'{2} plan a day trip!',
+   blanks:{2:{ans:"Let's",opts:["Let's","How about","Why don't","Feel like"],
+     exp:'<b>Let\'s</b> + base verb — "Let\'s plan..." = เสนอแนะให้ทำด้วยกัน (ไม่มี to หลัง Let\'s ✅)'}}},
+  {sp:'Ann',side:'left',av:'av-a',em:'👩',
+   text:'{3} going to Chiang Rai? We haven\'t been there for a while.',
+   blanks:{3:{ans:'How about',opts:['How about','Let\'s','Want to','Why not'],
+     exp:'<b>How about</b> + V-ing — "How about going..." = เสนอแนะ (ตามด้วย -ing ✅ ไม่ใช่ go)'}}},
+  {sp:'Bob',side:'right',av:'av-b',em:'👨',
+   text:'That {4}! We could visit the White Temple.',
+   blanks:{4:{ans:'sounds good',opts:['sounds good',"I'm in",'want to','feel like'],
+     exp:'<b>sounds good</b> = ตอบรับการเสนอแนะ — "That sounds good!" ฟังดูดีเลย ✅'}}},
+  {sp:'Ann',side:'left',av:'av-a',em:'👩',
+   text:'And {5} try the local food there too?',
+   blanks:{5:{ans:"Why don't we",opts:["Why don't we","How about","Let's to","Want to"],
+     exp:'<b>Why don\'t we</b> + base verb — "Why don\'t we try..." = เสนอแนะ (ตามด้วย "try" base form ✅)'}}},
+  {sp:'Bob',side:'right',av:'av-b',em:'👨',
+   text:'Absolutely! Do you {6} taking the bus or driving?',
+   blanks:{6:{ans:'feel like',opts:['feel like','want to',"Let's",'would like'],
+     exp:'<b>feel like</b> + V-ing — "feel like taking..." = อยากทำ (ตามด้วย -ing ✅)'}}},
+  {sp:'Ann',side:'left',av:'av-a',em:'👩',
+   text:'Honestly, I {7} take the bus. The roads might be busy.',
+   blanks:{7:{ans:"'d rather not",opts:["'d rather not","don't feel like",'want to',"I'm in"],
+     exp:'<b>I\'d rather not</b> = ขอไม่ดีกว่า — ปฏิเสธอย่างสุภาพ เหมาะกับสถานการณ์นี้ ✅'}}},
+  {sp:'Bob',side:'right',av:'av-b',em:'👨',
+   text:'{8} book train tickets instead then.',
+   blanks:{8:{ans:"Let's",opts:["Let's","How about","Why don't","What about"],
+     exp:'<b>Let\'s</b> + base verb — "Let\'s book..." = ตัดสินใจทำด้วยกัน ✅'}}},
+];
+function buildDc(){
+  document.getElementById('dc-chat').innerHTML=dcData.map((d,di)=>{
+    let txt=d.text;
+    Object.entries(d.blanks).forEach(([k,v])=>{
+      const opts=v.opts.map(o=>`<option value="${o}">${o}</option>`).join('');
+      txt=txt.replace(`{${k}}`,`<select class="dc-blank" id="dc${k}"><option value="">-- เลือก --</option>${opts}</select>`);
+    });
+    const r=d.side==='right';
+    return `<div class="dc-bubble ${r?'right':''}">
+      <div class="dc-av ${d.av}">${d.em}</div>
+      <div style="display:flex;flex-direction:column;${r?'align-items:flex-end':''}">
+        <div class="dc-name ${r?'r':''}">${d.sp}</div>
+        <div class="dc-text">${txt}</div>
+        ${Object.keys(d.blanks).map(k=>`<div class="dc-explain" id="dcex${k}"></div>`).join('')}
+      </div>
+    </div>`;
+  }).join('');
+}
+function checkDc(){
+  let score=0,total=0;
+  dcData.forEach(d=>{
+    Object.entries(d.blanks).forEach(([k,v])=>{
+      total++;
+      const sel=document.getElementById('dc'+k);
+      const ex=document.getElementById('dcex'+k);
+      sel.disabled=true; sel.classList.remove('correct','wrong');
+      if(sel.value===v.ans){
+        score++; sel.classList.add('correct');
+        ex.innerHTML=`✅ Correct! 💡 ${v.exp}`; ex.className='dc-explain show ok';
+      } else {
+        sel.classList.add('wrong');
+        ex.innerHTML=`❌ Answer: <b>${v.ans}</b> — ${v.exp}`; ex.className='dc-explain show no';
+      }
+    });
+  });
+  const pct=Math.round(score/total*100);
+  document.getElementById('dc-prog').style.width=pct+'%';
+  const sc=document.getElementById('dc-score');
+  let cls=score>=7?'exc':score>=5?'good':score>=3?'fair':'poor';
+  sc.className='score-box show '+cls;
+  sc.innerHTML=`<div class="score-num">${score}/${total}</div>
+    <div class="score-lbl">${score>=7?'🌟 Excellent!':score>=5?'👍 Great!':score>=3?'📚 Keep going!':'💪 Review Sections 1–3'}</div>
+    <div class="score-msg">คะแนน ${pct}%</div>`;
+}
+function resetDc(){
+  document.getElementById('dc-score').className='score-box';
+  document.getElementById('dc-prog').style.width='0%';
+  buildDc();
+}
+
+// ── SITUATION MATCHER ──
+const smData=[
+  {sit:'คุณและเพื่อนๆ ตัดสินใจไม่ได้ว่าจะกินอะไร คุณอยากเสนอไปกินซูชิด้วยกัน',
+   opts:["Why don't we try that sushi place downtown?","I want to sushi please.","How about to eat sushi?","Let's to try sushi!"],
+   ans:0,exp:'✅ <b>Why don\'t we try...</b> + base verb "try" — เสนอแนะอย่างสุภาพ ถูกไวยากรณ์ทุกอย่าง'},
+  {sit:'เพื่อนชวนคุณไปปีนเขาวันอาทิตย์ แต่คุณเหนื่อยมากและไม่อยากไป',
+   opts:["That sounds like fun! I'm in!","I don't really feel like it. Maybe another time.","I feel like to go hiking!","Let's not going."],
+   ans:1,exp:'✅ <b>I don\'t really feel like it.</b> + <b>Maybe another time.</b> — ปฏิเสธอย่างสุภาพ ใช้ feel like + it ถูกต้อง'},
+  {sit:'คุณรู้สึกอยากสั่งอาหารกินที่บ้าน ถามเพื่อนว่าโอเคไหม',
+   opts:["I feel like ordering some food in. Are you up for it?","I feel like to order food.","Let's ordering food!","I want food in."],
+   ans:0,exp:'✅ <b>feel like ordering</b> + V-ing ถูกต้อง + "Are you up for it?" = โอเคไหม? — ถามเพื่อนอย่างเป็นธรรมชาติ'},
+  {sit:'คุณเสนอให้ออกเดินทางเร็วขึ้นเพื่อหลีกเลี่ยงรถติด',
+   opts:["I suggest leaving early to avoid traffic.","I suggest to leave early.","How about leave early?","Why don't we to leave early?"],
+   ans:0,exp:'✅ <b>I suggest + V-ing</b> — "suggest leaving" หลัง suggest ต้องตามด้วย V-ing เสมอ'},
+  {sit:'คุณกำลังจะสั่งกาแฟที่ร้านหรู พนักงานถามว่าต้องการอะไร คุณตอบว่า...',
+   opts:["I want coffee please.","I'd like to order a latte, please.","I feel like coffee.","Let's order coffee!"],
+   ans:1,exp:'✅ <b>I\'d like to order...</b> — ในสถานการณ์ทางการ "would like to" สุภาพกว่า "want to" เหมาะกับร้านหรูมากกว่า'},
+  {sit:'เพื่อนชวนดูหนัง แต่คุณไม่ค่อยอยากดู จึงเสนอทางเลือกอื่นแทน',
+   opts:["Sure! I'm in!","I'd rather not. How about playing games instead?","I don't want to.","Let's not go anywhere."],
+   ans:1,exp:'✅ <b>I\'d rather not.</b> ปฏิเสธสุภาพ + <b>How about playing...</b> เสนอทางเลือก V-ing ถูกต้อง — แสดงถึงการปฏิเสธแบบมี counter-suggestion'},
+];
+function buildSm(){
+  document.getElementById('sm-grid').innerHTML=smData.map((d,i)=>`
+    <div class="sm-item" id="smi${i}">
+      <div class="sm-sit"><span class="sit-label">🎭 Situation ${i+1}</span>${d.sit}</div>
+      <div class="sm-opts">${d.opts.map((o,oi)=>`
+        <button class="sm-opt" onclick="checkSm(${i},${oi})" id="smopt${i}_${oi}">
+          <span class="opt-letter">${String.fromCharCode(65+oi)}</span>${o}
+        </button>`).join('')}</div>
+      <div class="sm-explain" id="smex${i}"></div>
+    </div>`).join('');
+}
+function checkSm(qi,oi){
+  if(document.querySelector(`#smi${qi} .sm-opt.correct-opt`)) return;
+  document.querySelectorAll(`#smi${qi} .sm-opt`).forEach(b=>b.disabled=true);
+  const d=smData[qi], ex=document.getElementById('smex'+qi);
+  if(oi===d.ans){
+    document.getElementById(`smopt${qi}_${oi}`).classList.add('correct-opt');
+    ex.innerHTML=d.exp; ex.className='sm-explain show ok';
+  } else {
+    document.getElementById(`smopt${qi}_${oi}`).classList.add('wrong-opt');
+    document.getElementById(`smopt${qi}_${d.ans}`).classList.add('correct-opt');
+    ex.innerHTML='❌ ไม่ใช่คำตอบที่ดีที่สุด — '+d.exp; ex.className='sm-explain show no';
+  }
+}
+function showSmScore(){
+  let score=0;
+  smData.forEach((d,i)=>{
+    const wrong=document.querySelector(`#smi${i} .sm-opt.wrong-opt`);
+    const correct=document.getElementById(`smopt${i}_${d.ans}`);
+    if(correct && correct.classList.contains('correct-opt') && !wrong) score++;
+  });
+  const pct=Math.round(score/smData.length*100);
+  let cls=score>=5?'exc':score>=4?'good':score>=2?'fair':'poor';
+  const sc=document.getElementById('sm-score');
+  sc.className='score-box show '+cls;
+  sc.innerHTML=`<div class="score-num">${score}/${smData.length}</div>
+    <div class="score-lbl">${score>=5?'🌟 Excellent!':score>=4?'👍 Well done!':'📚 Keep practicing!'}</div>
+    <div class="score-msg">คะแนน ${pct}%</div>`;
+}
+function resetSm(){document.getElementById('sm-score').className='score-box';buildSm();}
+
+// ── MCQ ──
+const mcqData=[
+  {q:"Your friend says: \"I'm hungry. What do you want to do?\" You suggest the night market.",
+   opts:["How about going to the night market?","How about go to the night market?"],
+   ans:0,exp:'✅ <b>How about + V-ing</b> — "going" ถูกต้อง ❌ "go" ผิด เพราะหลัง How about ต้องเป็น V-ing'},
+  {q:"You feel exhausted. Your friend suggests going dancing. Politely decline.",
+   opts:["That sounds great! I'm in!","I don't really feel like it. Maybe another time."],
+   ans:1,exp:'✅ ปฏิเสธสุภาพ: <b>don\'t feel like it</b> + <b>Maybe another time</b> — เหมาะกับสถานการณ์นี้'},
+  {q:"You want to suggest eating sushi with your group.",
+   opts:["Why don't we try that sushi place downtown?","Why don't we trying that sushi place downtown?"],
+   ans:0,exp:'✅ <b>Why don\'t we + base verb</b> — "try" ถูกต้อง ❌ "trying" ผิด'},
+  {q:"You feel like having something cold. You tell your friend.",
+   opts:["I feel like to drink something cold.","I feel like drinking something cold."],
+   ans:1,exp:'✅ <b>feel like + V-ing</b> — "drinking" ถูกต้อง ❌ "to drink" ผิด หลัง feel like ห้ามใช้ to + V'},
+  {q:"You want to suggest a plan politely to your boss.",
+   opts:["I'd like to suggest leaving early to beat the traffic.","I want to suggest leaving early to beat the traffic."],
+   ans:0,exp:'✅ <b>I\'d like to</b> = สุภาพกว่า <b>I want to</b> — เหมาะกับผู้ใหญ่หรือสถานการณ์ทางการ'},
+  {q:"Your friend declines saying \"Maybe another time.\" Respond kindly with an alternative.",
+   opts:["No problem! What about this weekend instead?","Why? You should come!"],
+   ans:0,exp:'✅ <b>What about this weekend instead?</b> = เสนอทางเลือก แสดงความเข้าใจ สุภาพกว่า'},
+  {q:"You and your friend can't decide where to eat. You're very hungry — just decide!",
+   opts:["Let's just pick somewhere — I'm starving!","Let's to just pick somewhere — I'm starving!"],
+   ans:0,exp:'✅ <b>Let\'s + base verb</b> — "Let\'s pick" ถูกต้อง ❌ "Let\'s to pick" ผิด ห้ามมี "to" หลัง Let\'s'},
+  {q:"Your classmate looks bored. Suggest something fun to do together.",
+   opts:["You feel like bored, don't you?","How about watching some funny videos together?"],
+   ans:1,exp:'✅ <b>How about watching</b> = เสนอแนะ V-ing ถูกต้อง ❌ "feel like bored" ผิด — bored เป็น adjective ใช้ "feel bored"'},
+];
+let mcqAnswered=0;
+function buildMcq(){
+  mcqAnswered=0; updateMcqProg();
+  document.getElementById('mcq-container').innerHTML=mcqData.map((d,qi)=>`
+    <div class="mcq-card" id="mcqc${qi}">
+      <div class="mcq-q"><span class="qnum">Question ${qi+1}</span>${d.q}</div>
+      <div class="mcq-opts">${d.opts.map((o,oi)=>`
+        <button class="mcq-opt" onclick="checkMcq(${qi},${oi})" id="mopt${qi}_${oi}">
+          <span class="letter">${String.fromCharCode(65+oi)}</span>${o}
+        </button>`).join('')}</div>
+      <div class="mcq-explain" id="mcqex${qi}"></div>
+    </div>`).join('');
+}
+function checkMcq(qi,oi){
+  if(document.querySelector(`#mcqc${qi} .mcq-opt.correct-opt`)) return;
+  document.querySelectorAll(`#mcqc${qi} .mcq-opt`).forEach(b=>b.disabled=true);
+  const d=mcqData[qi], ex=document.getElementById('mcqex'+qi);
+  if(oi===d.ans){
+    document.getElementById(`mopt${qi}_${oi}`).classList.add('correct-opt');
+    ex.innerHTML='✅ Correct! '+d.exp; ex.className='mcq-explain show ok';
+  } else {
+    document.getElementById(`mopt${qi}_${oi}`).classList.add('wrong-opt');
+    document.getElementById(`mopt${qi}_${d.ans}`).classList.add('correct-opt');
+    ex.innerHTML='❌ '+d.exp; ex.className='mcq-explain show no';
+  }
+  mcqAnswered++; updateMcqProg();
+}
+function updateMcqProg(){
+  const pct=Math.round(mcqAnswered/mcqData.length*100);
+  document.getElementById('mcq-prog').style.width=pct+'%';
+  document.getElementById('mcq-prog-txt').textContent=`Answered: ${mcqAnswered} / ${mcqData.length}`;
+}
+function showMcqScore(){
+  let score=0;
+  mcqData.forEach((d,qi)=>{
+    const w=document.querySelector(`#mcqc${qi} .mcq-opt.wrong-opt`);
+    const c=document.querySelector(`#mcqc${qi} .mcq-opt.correct-opt`);
+    if(c && !w) score++;
+  });
+  const pct=Math.round(score/mcqData.length*100);
+  let cls=score>=7?'exc':score>=5?'good':score>=3?'fair':'poor';
+  const sc=document.getElementById('mcq-score');
+  sc.className='score-box show '+cls;
+  sc.innerHTML=`<div class="score-num">${score}/${mcqData.length}</div>
+    <div class="score-lbl">${score>=7?'🌟 Outstanding!':score>=5?'👍 Well done!':score>=3?'📚 Good try!':'💪 Keep going!'}</div>
+    <div class="score-msg">คะแนน ${pct}%</div>`;
+  sc.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function resetMcq(){document.getElementById('mcq-score').className='score-box';buildMcq();}
+
+// ── INIT ──
+buildFeelings(); buildDc(); buildSm(); buildMcq();
+</script>
+</body>
+</html>
